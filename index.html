@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Framebudget · GPU timing calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header><h1>Framebudget</h1><span>GPU timing calculator</span></header>
+  <div class="layout">
+    <section aria-label="Frame settings">
+      <label class="row">Target FPS
+        <input id="target" type="number" min="1" max="1000" value="60" required>
+      </label>
+      <div id="rates" role="group" aria-label="Target FPS presets">
+        <button>30</button><button>60</button><button>90</button><button>120</button><button>144</button>
+      </div>
+      <div class="row"><h2>GPU passes</h2><span>ms / frame</span></div>
+      <div id="passes">
+        <label class="row">Depth &amp; shadows<input type="number" min="0" max="1000" step="0.01" value="2.2" required></label>
+        <label class="row">Geometry<input type="number" min="0" max="1000" step="0.01" value="3.8" required></label>
+        <label class="row">Lighting<input type="number" min="0" max="1000" step="0.01" value="4.4" required></label>
+        <label class="row">Effects<input type="number" min="0" max="1000" step="0.01" value="2.6" required></label>
+        <label class="row">Post &amp; UI<input type="number" min="0" max="1000" step="0.01" value="1.5" required></label>
+      </div>
+      <button id="reset">Restore example</button>
+    </section>
+    <section aria-label="Frame analysis" aria-live="polite" aria-atomic="true">
+      <p id="error" hidden></p>
+      <div id="results">
+        <h2>Time per frame</h2>
+        <strong id="total"></strong> ms
+        <p id="status"></p>
+        <div id="plot" aria-hidden="true"><div id="bar"></div></div>
+        <p class="key">Black line = target &nbsp; · &nbsp; Stripes = unused time</p>
+        <dl>
+          <div class="row"><dt>Frame budget</dt><dd id="limit"></dd></div>
+          <div class="row"><dt>Budget used</dt><dd id="used"></dd></div>
+          <div class="row"><dt>GPU rate</dt><dd id="fps"></dd></div>
+        </dl>
+      </div>
+    </section>
+  </div>
+  <footer>Enter non-overlapping GPU times for one frame. The GPU rate assumes these passes account for the entire frame. CPU work, synchronization and display limits can lower actual FPS.</footer>
+</main>
+<script src="budget.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
